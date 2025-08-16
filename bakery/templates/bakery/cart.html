@@ -1,0 +1,52 @@
+{% extends 'bakery/base.html' %}
+{% load static %}
+{% block content %}
+
+<h2 style="text-align:center; color:#f8d142;font-size: 32px;text-transform: capitalize; margin-top:30px;font-weight: 700;">YOUR CART</h2>
+
+<pre>{{ cart|safe }}</pre>
+
+{% if cart_items %}
+<table
+  style="width: 90%; margin: 30px auto; border-collapse: collapse; font-size: 1.1rem; box-shadow: 0 0 10px #f0c1cc;border-radius: 12px;">
+  <thead>
+    <tr style="background-color:#D99A63; border-radius: 12px;">
+      <th style="padding: 15px;">Image</th>
+      <th style="padding: 15px;">Name</th>
+      <th style="padding: 15px;">Price</th>
+      <th style="padding: 15px;">Quantity</th>
+      <th style="padding: 15px;">Subtotal</th>
+      <th style="padding: 15px;">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in cart_items %}
+    <tr>
+      <td><img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width:80px; border-radius:10px;">
+      </td>
+      <td>{{ item.product.name }}</td>
+      <td>₹{{ item.product.price|floatformat:2 }}</td>
+      <td>
+        <form action="{% url 'update_cart' item.product.id %}" method="POST">
+          {% csrf_token %}
+          <input type="number" name="quantity" value="{{ item.quantity }}" min="1" style="width:60px;border-radius: 12px;border: 2px solid  #f8d142;">
+          <button type="submit" style="border-radius: 8px;background-color: #f8d142;border: none;">UPDATE</button>
+        </form>
+      </td>
+      <td>₹{{ item.subtotal|floatformat:2 }}</td>
+      <td><a href="{% url 'remove_from_cart' item.product.id %}" style="color: #D99A63;text-decoration: none;">REMOVE</a></td>
+    </tr>
+    {% endfor %}
+
+  </tbody>
+</table>
+
+<h3 style="text-align: right; color:#f8d142; margin-right: 5%;  margin-top: 20px;">
+  Total: ₹{{ total|floatformat:2 }}
+</h3>
+
+{% else %}
+<p style="text-align: center; margin-top: 50px; font-size: 1.2rem;">Your cart is empty.</p>
+{% endif %}
+
+{% endblock %}

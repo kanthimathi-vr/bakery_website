@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: your-django-app
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn bakery_website.wsgi:application"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: bakery_website.settings
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False

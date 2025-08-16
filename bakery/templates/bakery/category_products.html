@@ -1,0 +1,97 @@
+{% extends 'bakery/base.html' %}
+{% load static %}
+
+{% block content %}
+<h2 class="category-title">{{ category.name }}</h2>
+
+<div class="product-grid">
+    {% for product in products %}
+    <a href="{% url 'product_detail' product.id %}" class="product-card">
+        <div class="product-image-wrapper">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">{{ product.name }}</h3>
+                <p class="product-price">₹{{ product.price }}</p>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+<style>
+.category-title {
+    text-align: center;
+    color:#f8d142;
+    margin-bottom: 40px;
+    font-weight: 700;
+    font-size: 2rem;margin-top: 30px;
+}
+
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;margin-bottom: 30px;
+}
+
+.product-card {
+    text-decoration: none;
+    color: inherit;
+    flex: 0 0 calc(33.33% - 30px);
+    max-width: calc(33.33% - 30px);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+}
+
+.product-image-wrapper {
+    position: relative;
+    height: 400px;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px 20px 0 0;
+}
+
+.product-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 230, 180, 0.85); /* warm translucent yellow */
+    padding: 20px 25px;
+    border-radius: 0 0 20px 20px;
+    text-align: center;
+}
+
+.product-name {
+    margin: 0;
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.product-price {
+    margin-top: 6px;
+    font-family: 'Arial', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #555555;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+</style>
+
+{% endblock %}

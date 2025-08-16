@@ -1,0 +1,335 @@
+{% extends "bakery/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+
+<style>
+.about-section, .our-story-section {
+    background-color: #fff6ec;
+    padding: 80px 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.about-text, .story-text {
+    flex: 1;
+    min-width: 300px;
+    max-width: 700px;
+    font-size: 26px;
+    line-height: 1.6;
+    color: #222;
+    text-align: center;
+}
+
+.about-text h2, .story-text h2 {
+    color: #f08d2d;
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.about-text p, .story-text p {
+    margin-bottom: 25px;
+    font-weight: 500;
+    font-size: 30px;
+}
+
+.about-image, .story-image {
+    flex: 1;
+    min-width: 280px;
+    max-width: 450px;
+    text-align: center;
+}
+
+.about-image img, .story-image img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+    .about-section, .our-story-section {
+        padding: 50px 20px;
+        flex-direction: column;
+    }
+
+    .about-text h2, .story-text h2 {
+        font-size: 28px;
+    }
+
+    .about-text p, .story-text p {
+        font-size: 22px;
+    }
+}
+
+.why-choose-us {
+        padding: 2rem; background-color: #fff6ec;
+    }
+
+    .why-choose-us h2 {
+        text-align: center;
+        color: #b4632d;
+        font-weight: bold;
+        font-size: 2.2rem;
+    }
+
+    .features-container {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .feature-box {
+        flex: 1 1 200px;
+     background-color: white;
+        padding: 1.5rem;
+        border-radius: 20px;border: 2px solid gray;
+        box-shadow: 5px 5px 6px 5px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 300px;
+    }
+
+    .feature-box .icon {
+        font-size: 2.5rem;
+        color:white;background-color: #b4632d;
+        margin-bottom: 0.5rem;border-radius: 100%;
+    }
+
+    .feature-box h3 {
+        color: #d07b3d;
+        margin-bottom: 0.5rem;
+        font-size: 1.8rem;font-weight: 600;
+    }
+
+    .feature-box p {
+        font-size: 1.5rem;
+        color: #333;font-weight: 600;
+    }
+    .icon {
+  font-size: 100px;  /* or any size you want */
+}
+
+
+.meet-visit-section {
+    background-color: #fff6ec;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    text-align: center;
+}
+
+.meet-box {
+    background-color: #eed997;
+    border-radius: 20px;
+    /* padding: 30px 20px; */
+    max-width: 1450px;
+    width: 100%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.meet-box h2 {
+    color: #f08d2d;
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.meet-box p {
+    font-size: 24px;
+    font-weight: 500;
+    color: #222;
+    line-height: 1.3;
+}
+
+.visit-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.visit-text {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+}
+
+.visit-text h2 {
+    color: #f08d2d;
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;text-align: center;
+}
+
+.visit-text p {
+    font-size: 25px;
+    margin-bottom: 20px;
+    font-weight: 500;text-align: center;width: 80%;
+}
+
+.visit-text .office-title {
+    font-weight: 800;
+    font-size: 26px;
+    color: #e17926;
+    margin-top: 30px;text-align: left;
+}
+
+.visit-image {
+    flex: 1;
+    min-width: 280px;
+    max-width: 400px;
+}
+
+.visit-image img {
+    width: 100%;
+    border-radius: 15px;box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+/* Responsive */
+@media (max-width: 768px) {
+    .visit-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .visit-text {
+        text-align: center;
+    }
+
+    .visit-text p {
+        font-size: 20px;
+    }
+
+    .visit-text .office-title {
+        font-size: 24px;text-align: left;
+    }
+    
+}
+
+</style>
+
+<!-- ABOUT US Section -->
+<div class="about-section">
+    <!-- Text -->
+    <div class="about-text">
+        <h2>About Us</h2>
+        <p><strong>Baking From the Heart Since 2012</strong><br>
+        At Cherii Bakery, every loaf, pastry, and cake tells a story. What started as a small kitchen passion has blossomed into a community favorite. We believe in using time-honored recipes, fresh local ingredients, and a generous sprinkle of love in every bite.</p>
+
+        <p>Our mission is to bring joy through handcrafted baked goods made daily with care and dedication. Whether it’s your morning bread or a special occasion cake, we treat each creation as if it’s for family.</p>
+
+        <p>We’re proud to serve our neighborhood, support local farmers, and bake a little happiness into every day.</p>
+    </div>
+
+    <!-- Image -->
+    <div class="about-image">
+        <img src="{% static 'bakery/images/aboutimg.png' %}" alt="Bake it till you make it">
+    </div>
+</div>
+
+<!-- OUR STORY Section (continuation) -->
+<div class="our-story-section">
+    <!-- Image First on Small Screens -->
+    <div class="story-image">
+        <img src="{% static 'bakery/images/aboutimg2.png' %}" alt="The Secret Ingredient Is Always Love">
+    </div>
+
+    <!-- Text -->
+    <div class="story-text">
+        <h2>Our Story</h2>
+        <p>
+            Cherii Bakery began as a home kitchen dream and quickly became a beloved neighborhood treasure.
+            Founded on the values of quality, community, and homemade charm, we bake everything fresh each day
+            using family recipes and locally sourced ingredients.
+        </p>
+    </div>
+</div>
+
+<section class="why-choose-us">
+    <h2>WHAT WE BELIEVE IN</h2>
+    <div class="features-container">
+
+        <div class="feature-box">
+            <i class="bi bi-bag-heart icon "></i>
+            <h3>Fresh, Handcrafted Daily</h3>
+            <p>Every morning, our bakers start early to bring you the freshest breads, pastries, and cakes — made from scratch using real, wholesome ingredients.</p>
+        </div>
+
+        <div class="feature-box">
+            <i class="bi bi-flower1 icon"></i>
+            <h3>Locally Sourced Ingredients</h3>
+            <p>We partner with local farms and suppliers to ensure the highest quality and support our community.</p>
+        </div>
+
+        <div class="feature-box">
+            <i class="bi bi-cake2 icon"></i>
+            <h3>Unique & Custom Creations</h3>
+            <p>From classic croissants to custom birthday cakes, we bake with creativity and care — tailored to your tastes and special occasions.</p>
+        </div>
+
+        <div class="feature-box">
+            <i class="bi bi-emoji-smile icon"></i>
+            <h3>Warm, Welcoming Atmosphere</h3>
+            <p>We’re more than just a bakery — we’re your neighborhood spot for sweet treats, good coffee, and friendly smiles.</p>
+        </div>
+
+        <div class="feature-box">
+            <i class="bi bi-star-fill icon"></i>
+            <h3>Passion for Excellence</h3>
+            <p>Baking is our passion, and it shows in every detail — from the golden crust to the last crumb.</p>
+        </div>
+
+    </div>
+</section>
+
+<div class="meet-visit-section">
+    <!-- Meet the Bakery -->
+    <div class="meet-box">
+        <h2>Meet the Bakery</h2>
+        <p>Our team is made up of passionate bakers who bring skill, creativity, and care to every product.
+        From our Head Baker to our pastry chefs, everyone shares a commitment to quality and customer happiness.</p>
+    </div>
+
+    <!-- Come Visit Us -->
+    <div class="visit-box">
+        <!-- Text -->
+        <div class="visit-text">
+            <h2>Come Visit Us</h2>
+            <p>We’re serving smiles across Tamil Nadu with many franchise locations!</p>
+            <p>Drop by your nearest branch and enjoy our fresh, handcrafted treats.</p>
+
+            <p class="office-title">Head office:</p>
+            <p>
+                Cherii Bakery,<br>
+                No.45, Anna Salai, T.Nagar,<br>
+                Chennai - 600 017,<br>
+                Tamil Nadu, India
+            </p>
+        </div>
+
+        <!-- Image -->
+        <div class="visit-image">
+            <img src="{% static 'bakery/images/aboutimg3.png' %}" alt="Bakery Ingredients Word Art">
+        </div>
+    </div>
+</div>
+
+{% endblock %}

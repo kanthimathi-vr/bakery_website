@@ -1,0 +1,2 @@
+
+web: gunicorn bakery_website.wsgi:application

@@ -1,0 +1,219 @@
+{% extends 'bakery/base.html' %}
+{% load static %}
+
+
+{% block content %}
+<style>
+.blog-hero {
+  background-color: #fff7ef;
+  padding: 80px 40px;
+  display: flex;
+  justify-content: center;
+  
+}
+
+.blog-hero-inner {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.blog-hero-image img {
+  max-width: 500px;
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.blog-hero-text {
+  flex: 1;
+  min-width: 280px;
+  color: #2a2a2a;
+}
+
+.blog-title {
+  font-size: 36px;
+  color: #ef7d2c;width: 100%;margin: 0;
+  font-weight: 700;  background-color: #fff7ef;
+  margin-bottom: 0px;text-align: center;  padding: 20px 10px 10px;
+}
+.blog-subtitle {
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  color: #222;font-weight: 600;text-align: center;
+}
+
+.blog-description {
+  font-size: 28px;
+  line-height: 1.6;
+  color: #333;font-weight: 600;text-align: center;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .blog-hero {
+    padding: 40px 20px;
+  }
+
+  .blog-hero-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .blog-title {
+    font-size: 30px;
+  }
+
+  .blog-subtitle {
+    font-size: 24px;
+  }
+
+  .blog-description {
+    font-size: 22px;
+  }
+}
+
+.blog-what-youll-find {
+  background-color: #fff7ef;
+  padding: 60px 40px;
+ 
+}
+
+.blog-what-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 60px;
+  align-items: center;
+}
+
+.blog-what-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.blog-section-heading {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ef7d2c;
+  margin-bottom: 30px;
+}
+
+.blog-feature-block {
+  margin-bottom: 40px;
+}
+
+.blog-feature-title {
+  font-size: 32px;
+  font-weight: 500;
+  color: #d18b57;
+  margin-bottom: 10px;
+}
+
+.blog-feature-description {
+  font-size: 28px;
+  color: #222;
+  line-height: 1.6;
+}
+
+.blog-what-image img {
+  max-width: 450px;
+  width: 100%;
+  border-radius: 20px; /* Same as blog-hero image */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .blog-what-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .blog-what-image img {
+    max-width: 100%;
+  }
+}
+.blog-final-callout {
+  background-color: #fff7ef;
+  padding: 60px 20px;
+  text-align: center;
+ 
+}
+
+.blog-final-callout p {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 28px;
+  font-weight: 600;
+  color: #6b3e26;
+  line-height: 1.6;
+}
+
+
+</style>
+   <h1 class="blog-title">Welcome to Our Bakery Blog</h1>
+  
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <div class="blog-hero-image">
+      <img src="{% static 'bakery/images/blogimg1.png' %}" alt="Freshly baked bread">
+    </div>
+    <div class="blog-hero-text">
+       <h2 class="blog-subtitle">Fresh Bakes, Sweet Stories & Artisan Inspiration</h2>
+      <p class="blog-description">
+        At Cherii Bakery, our passion for baking goes beyond the oven—it's a story we love to share. 
+        This blog is your go-to destination for everything sweet, savory, and lovingly handmade. 
+        Whether you're a fellow baker, a food lover, or just someone who enjoys the warmth of freshly baked bread, 
+        our blog is filled with something just for you.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="blog-what-youll-find">
+  <div class="blog-what-inner">
+    <div class="blog-what-text">
+      <h2 class="blog-section-heading">What You’ll Find Here:</h2>
+
+      <div class="blog-feature-block">
+        <h3 class="blog-feature-title">Behind-the-Scenes Stories</h3>
+        <p class="blog-feature-description">
+          Get a peek inside our kitchen, meet our talented bakers, and learn what goes into creating your favorite pastries, cakes, and loaves.
+        </p>
+      </div>
+
+      <div class="blog-feature-block">
+        <h3 class="blog-feature-title">Seasonal Specials & New Arrivals</h3>
+        <p class="blog-feature-description">
+          Be the first to know about our latest menu additions, seasonal treats, and limited-edition goodies.
+        </p>
+      </div>
+
+      <div class="blog-feature-block">
+        <h3 class="blog-feature-title">Recipes & Baking Tips</h3>
+        <p class="blog-feature-description">
+          Try your hand at some of our favorite recipes and get expert tips to help you bake like a pro at home.
+        </p>
+      </div>
+    </div>
+
+    <div class="blog-what-image">
+      <img src="{% static 'bakery/images/blogimg2.png' %}" alt="Blueberry dessert with flowers">
+    </div>
+  </div>
+</section>
+<section class="blog-final-callout">
+  <p>
+    Whether you're here for mouthwatering ideas or curious about what’s next in our oven, our blog is a delicious stop on your journey. 
+    Stay connected with us, leave a comment, and don’t forget to subscribe so you never miss a crumb!
+  </p>
+</section>
+
+{% endblock %}
+

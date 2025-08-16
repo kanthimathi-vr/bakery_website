@@ -1,0 +1,178 @@
+{% extends "bakery/base.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+.login-register-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    display: flex;
+    flex-wrap: wrap;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 0;
+   
+    align-items: stretch;
+    padding: 30px 20px;
+    gap: 40px;
+}
+.login-tabs {
+    display: flex;
+    width: 100%;
+    background-color: transparent;
+    margin-bottom: 30px;
+    border: none;
+    position: relative;
+    height: 90px;
+}
+
+.login-tabs a {
+    flex: 1;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #f08d2d;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: white;
+    z-index: 1;
+    border: 1px solid #f08d2d;
+    border-bottom: none;
+    clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%);
+}
+
+.login-tabs a.active {
+    background-color: #f08d2d;
+    color: white;
+    z-index: 2;
+    font-weight: 800;
+    clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%);
+}
+
+.login-tabs a + a {
+    margin-left: -5%;
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 10% 100%, 0% 50%);
+    border-left: none;
+}
+.login-form-container,
+.login-image {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+
+.login-form-container label {
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 25px;
+    display: block;
+    color: #000;
+}
+
+.form-control-custom {
+    width: 100%;
+    padding: 24px 28px;
+    margin-bottom: 25px;
+    border: 1.5px solid #dc8888;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    font-size: 20px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-control-custom:focus {
+    border-color: #f08d2d;
+}
+
+.btn-login {
+    background-color: #f8d142;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+    width: 100%;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-login:hover {
+    border: 5px solid  #ffd700;
+    background-color: white;
+    color: #f8d142;
+    transform: scale(1.01);
+}
+
+.extra-links {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: 500;
+    color: #333;
+}
+
+.extra-links a {
+    color: #f08d2d;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.extra-links a:hover {
+    text-decoration: underline;
+}
+
+.login-image {
+    background: #fff;
+    /* align-items: center; */
+}
+
+
+.login-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+   
+}
+
+</style>
+
+
+<div class="login-register-container">
+    <!-- Tabs -->
+    <div class="login-tabs">
+        <a href="{% url 'login' %}" class="active"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+        <a href="{% url 'register' %}"><i class="bi bi-person"></i> Register</a>
+    </div>
+
+    <!-- Form Area -->
+    <div class="login-form-container">
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            <label for="email"><strong>E-Mail</strong></label>
+            <input type="email" id="email" name="email" class="form-control-custom" placeholder="Enter Your E-Mail" required>
+
+            <label for="password"><strong>Password</strong></label>
+            <input type="password" id="password" name="password" class="form-control-custom" placeholder="Enter Your Password" required>
+
+            <button type="submit" class="btn-login">Login</button>
+
+            <div class="extra-links mt-3">
+                <a href="{% url 'password_reset' %}">Forgot Your Password?</a><br>
+                <span>Don’t Have An Account? <a href="{% url 'register' %}">Register</a></span>
+            </div>
+        </form>
+    </div>
+
+    <!-- Image Area -->
+    <div class="login-image">
+        <img src="{% static 'bakery/images/loginpage.png' %}" alt="Chocolate Cake">
+    </div>
+</div>
+{% endblock %}

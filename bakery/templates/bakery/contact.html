@@ -1,0 +1,274 @@
+{% extends 'bakery/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+   font-family: "League Spartan", sans-serif;
+  background-color: #fff6ec;
+  margin: 0;
+  padding: 0;
+  color: #000;
+}
+
+.contact-section {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.contact-section h2 {
+  text-align: center;
+  color: #e57e32;
+  font-weight: 800;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-size: 32px;
+}
+
+.contact-section p {
+  text-align: center;
+  font-weight: 700;
+  font-size: 26px;
+  margin-bottom: 40px;
+}
+
+.contact-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.contact-form {
+  flex: 1 1 45%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px 15px;
+  margin-bottom: 25px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 22px;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+  transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #e57e32;
+  box-shadow: 0 0 8px rgba(229, 126, 50, 0.7);
+}
+
+.contact-form button {
+  background-color: #f2ca3d;
+  color: #000;
+  padding: 12px 0;
+  font-weight: 600;
+  font-size: 26px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-transform: uppercase;
+}
+
+.contact-form button:hover {
+  background-color: #e0b12d;
+}
+
+.contact-image {
+  flex: 1 1 45%;
+  max-width: 600px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 4px 4px 15px rgba(229, 126, 50, 0.3);
+}
+
+.contact-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 15px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .contact-content {
+    flex-direction: column;
+  }
+
+  .contact-form,
+  .contact-image {
+    max-width: 100%;
+    flex: none;
+  }
+}
+
+/* BRANCH SECTION */
+    .branch-section {
+      background-color: #fff6ed;
+    }
+
+    .branch-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 30px;
+    }
+
+    .branch-images {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 300px;
+    }
+
+
+    .branch-details {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .branch-details h3 {
+      margin-bottom: 5px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .branch-details p {
+      margin-bottom: 20px;
+      font-size: 26px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-container,
+      .branch-container {
+        flex-direction: column;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+    }
+
+</style>
+<section class="contact-section">
+  <div class="container">
+    <h2><strong>SEND US A MESSAGE</strong></h2>
+    <p>You can also use the form below to contact us directly. Our team will get back to you within 24 hours.</p>
+
+    <div class="contact-content">
+      <form class="contact-form">
+        <label for="name">Name*</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">E Mail*</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="phone">Phone Number*</label>
+        <input type="tel" id="phone" name="phone" required />
+
+        <label for="subject">Subject*</label>
+        <input type="text" id="subject" name="subject" required />
+
+        <label for="message">Message*</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">SEND MESSAGES</button>
+      </form>
+
+      <div class="contact-image">
+        <img src="{% static 'bakery/images/contactimg.png' %}" alt="Contact Image" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- BRANCHES SECTION -->
+  <section class="branch-section">
+    <h2 style="text-align: center; color:#f2ca3d; margin-bottom: 10px; font-size: 32px; font-weight: 600;">OUR BRANCHES ACROSS TAMIL NADU</h2>
+    <div class="branch-container">
+   <div class="image-container" style="display: flex;flex-direction: column;">
+     <img src="{% static 'bakery/images/contactimg1.png' %}" alt="Contact Image" />
+     <img src="{% static 'bakery/images/contactimg2.png' %}" alt="Contact Image" />
+     <img src="{% static 'bakery/images/contactimg3.png' %}" alt="Contact Image" />
+      
+   </div>
+
+      <div class="branch-details">
+        <h3>Chennai</h3>
+        <p>No. 45, Anna Salai, T. Nagar, Chennai – 600017</p>
+
+        <h3>Coimbatore</h3>
+        <p>12, DB Road, RS Puram, Coimbatore – 641002</p>
+
+        <h3>Madurai</h3>
+        <p>28, KK Nagar Main Road, Madurai – 625020</p>
+
+        <h3>Trichy</h3>
+        <p>7, Salai Road, Thillai Nagar, Trichy – 620018</p>
+
+        <h3>Salem</h3>
+        <p>15, Five Roads, Fairlands, Salem – 636016</p>
+
+        <h3>Tirunelveli</h3>
+        <p>11, South Bypass Road, Palayamkottai, Tirunelveli – 627002</p>
+
+        <h3>Erode</h3>
+        <p>9, Brough Road, Erode – 638001</p>
+
+        <h3>Vellore</h3>
+        <p>14, Katpadi Road, Gandhi Nagar, Vellore – 632006</p>
+
+        <h3>Tuticorin</h3>
+        <p>6, Beach Road, Tuticorin – 628001</p>
+
+        <h3>Thanjavur</h3>
+        <p>10, Medical College Road, Thanjavur – 613004</p>
+      
+      <h3>Dindigul</h3>
+        <p>4, GTN Road, Dindigul - 624005</p>
+      
+      <h3>Kanchipuram</h3>
+      <p>3, Ekambaranathar Sannathi Street, Kanchipuram - 631502</p>
+      
+        <h3>Karur</h3>
+      <p>22, Kovai Road, Karur - 639002</p>
+      
+        <h3>Nagercoil</h3>
+      <p>16, Cape Road, Vadasery, Nagercoil - 629001</p>
+
+        <h3>Cuddalore</h3>
+      <p>8, Beach Road, Cuddalore - 607001</p>
+
+        <h3>Villupuram</h3>
+      <p>19, Tindivanam Road, Villupuram - 605602</p>
+
+        <h3>Namakkal</h3>
+      <p>5, Salem Road, Namakkal - 637001</p>
+
+        <h3>Tiruppur</h3>
+      <p>20, Avinashi Road, Tiruppur - 641603</p>
+      
+       
+      
+      
+      </div>
+    </div>
+  </section>
+{% endblock %}

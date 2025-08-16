@@ -1,0 +1,310 @@
+<!-- bakery/templates/bakery/product_detail.html -->
+{% extends 'bakery/base.html' %}
+{%  load static %}
+{% block content %}
+<style>
+    body{  background-color: #fff7ef;}
+    .product-info-section {
+ 
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.info-card {
+  background: #ffffff;
+  border-radius: 16px;
+    padding: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  color: #2a2a2a;
+}
+
+.info-card h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2a2a2a;
+}
+
+.info-card p {
+  font-size: 22px;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .info-card {
+    padding: 20px;
+  }
+
+  .info-card h3 {
+    font-size: 22px;
+  }
+
+  .info-card p {
+    font-size: 16px;
+  }
+
+}
+
+.order-info-container {
+  background-color: #fff7ef;
+  padding: 40px 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: 'Poppins', sans-serif;
+}
+
+.order-info-container label {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #2a2a2a;
+}
+
+.order-info-container input[type="text"] {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 28px;
+  border: none;
+  border-radius: 10px;
+  background-color: #f4f4f4;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.order-feature {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.order-feature .icon {
+  font-size: 32px;
+  background-color: #d89a6f;
+  color: #fff;
+  padding: 12px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+}
+
+.order-feature span {
+  font-size: 24px;
+  font-weight: 500;
+  color: #222;
+}
+
+.order-note {
+  font-size: 28px;
+  font-style: italic;
+  margin-top: 30px;
+  text-align: left;
+  color: #2a2a2a;
+}
+
+.product-details {
+
+  color: #2a2a2a;
+  max-width: 600px;
+  margin: 0 ;
+}
+
+.product-description {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.currency {
+  margin-right: 8px;
+}
+
+.tax-note {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 26px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.weight-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.weight-button {
+  border: none;
+  background-color: #fff;
+  padding: 10px 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.weight-button.active {
+  background-color: #f1c40f;
+  color: #000;
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.qty-btn {
+  background-color: #f4f4f4;
+  border: none;
+  font-size: 24px;
+  padding: 10px 20px;
+  border-radius: 8px 0 0 8px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+}
+
+.qty-input {
+  width: 60px;
+  text-align: center;
+  font-size: 24px;
+  border: none;
+  background-color: #f4f4f4;
+  font-weight: bold;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+}
+
+.qty-btn:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+
+</style>
+<div style="display:flex; gap:40px;">
+    <div style="flex:1;">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width:100%; max-width:800px;padding: 40px 20px; border-radius:10%">
+   
+  <section class="order-info-container">
+  <label for="pincode">ENTER YOUR PINCODE*</label>
+  <input type="text" id="pincode" name="pincode" placeholder="">
+
+  <div class="order-feature">
+    <i class="bi bi-shield-lock-fill icon"></i>
+    <span>100% secure payment</span>
+  </div>
+
+  <div class="order-feature">
+    <i class="bi bi-arrow-repeat icon"></i>
+    <span>24 hour preparation time</span>
+  </div>
+
+  <div class="order-feature">
+    <i class="bi bi-leaf-fill icon"></i>
+    <span>100% vegetarian</span>
+  </div>
+
+  <p class="order-note">** Note that all orders will be dispatched after 24 hours **</p>
+</section>
+
+    </div>
+    <div style="flex:1;"><p style="padding: 40px 20px;">Cherri Bakery</p>
+        <h2 style="color:#df935d;font-size: 36px;font-weight: 800;">{{ product.name }}</h2>
+        <p style="font-size:28px;font-weight: 700; color: black;">₹{{ product.price }}</p>
+
+        <section class="product-details">
+  <p class="product-description">
+    This delectable treat is a heavenly combination of rich, velvety chocolate and a melt-in-your-mouth texture.
+    Whether you’re a chocolate lover or looking to satisfy your sweet tooth, <strong>{{ product.name }}</strong> is the perfect choice.
+  </p>
+
+ 
+
+  <div class="product-options">
+    <label class="label">WEIGHT:</label>
+    <div class="weight-options">
+      <button class="weight-button active">500 G</button>
+      <button class="weight-button">1 KG</button>
+      <button class="weight-button">2 KG</button>
+      <button class="weight-button">3 KG</button>
+      <button class="weight-button">4 KG</button>
+      <button class="weight-button">5 KG</button>
+    </div>
+
+    <label class="label">QUANTITY:</label>
+    <div class="quantity-selector">
+      <button class="qty-btn">-</button>
+      <input type="text" class="qty-input" value="01" readonly>
+      <button class="qty-btn">+</button>
+    </div>
+  </div>
+</section>
+
+        <p style="margin-top:20px; color:#333;">{{ product.description }}</p>
+        <form action="{% url 'add_to_cart' product.id %}" method="POST" style="margin-top:30px;">
+            {% csrf_token %}
+            <button type="submit" style="background:#f8d142; border:none; padding:10px 25px; font-size:28px;font-weight: 600; border-radius:10px;width: 90%;">Add to Cart</button>
+        </form>
+        <section class="product-info-section">
+  <div class="info-card">
+    <h3>Nutrition:</h3>
+    <p>
+      Serving Size (100g) (Amount per serving Calories 323 Kcal, Fat 11g, Saturated Fat 7g, Trans Fat 0g, Cholesterol 11mg, Sodium 278mg, Carbohydrate 51g, Sugar 26g, Protein 5g) 
+      “An average active adult requires 2,000 kcal energy per day, however, calorie need may vary”
+    </p>
+  </div>
+
+  <div class="info-card">
+    <h3>Ingredients:</h3>
+    <p>Chocolate Sponge, Sugar Syrup, Chocolate Cream, Chocolate Truffle</p>
+  </div>
+
+  <div class="info-card">
+    <h3>Allergies</h3>
+    <p>
+      Allergy Advice: Contains: Milk<br>
+      Made in factory that also handles: Celery, Mustard, Sesame, Peanuts, Tree Nuts, Soya, Milk and Milk Products
+    </p>
+  </div>
+</section>
+
+    </div>
+</div>
+
+{% if suggestions %}
+    <h3 style="margin-top:60px;text-align: center;color:#D99A6C; text-transform: capitalize; font-size: 32px;">YOU MIGHT ALSO LIKE</h3>
+    <div style="display:flex; gap:20px; margin-top:20px;overflow: hidden;">
+        {% for item in suggestions %}
+            <a href="{% url 'product_detail' item.id %}" style="text-decoration: none;">
+                <div style="width:400px;height: 400px; background:#ffe2e9; padding:15px; border-radius:15px;">
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" style="width:100%; height:330px; object-fit:cover; border-radius:10px;">
+                    <p style="text-align:center; color:#d14a61; font-weight: 600; font-size:28px;text-decoration: none;padding: 5px 5px;">{{ item.name }}</p>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}
